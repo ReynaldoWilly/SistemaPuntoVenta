@@ -6,8 +6,10 @@
 package com.sistema.view;
 
 import com.pos.core.Validaciones;
+import com.pos.dao.CategoriaDao;
 import com.pos.dao.UnidadesMedidaDao;
 import com.pos.dao.productoDao;
+import com.pos.pojos.Categoria;
 import com.pos.pojos.Producto;
 import com.pos.pojos.UnidadesMedida;
 import com.pos.tabla.render.HeaderCellRenderer;
@@ -55,6 +57,8 @@ public class vtnProducto extends javax.swing.JInternalFrame {
 
         listarDatos();
         cargarComboUnidades();
+        cargarComboCategoria();
+        cargarFiltroCategoria();
         bloquearCamposProducto();
         //Validaciones.mejorarAparienciaTablaNormal(tablaProductos);
         
@@ -125,6 +129,35 @@ public class vtnProducto extends javax.swing.JInternalFrame {
             JOptionPane.showMessageDialog(null, "Error " + e, null, JOptionPane.ERROR_MESSAGE);
         }
     }
+    // Metodo que carga los datos de categoria de producto
+      public void cargarComboCategoria() {
+          CategoriaDao cdao = new CategoriaDao();
+        try {
+            //realizando la consulta para realizar el listado de los datos
+            List<Categoria> lista = cdao.listarCategorias();
+            for (int i = 0; i < lista.size(); i++) {
+                comboCategoria.addItem(lista.get(i).getNombre());
+                // System.err.println(lista.get(i).getNombre());
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error " + e, null, JOptionPane.ERROR_MESSAGE);
+        }
+    }
+      // Metodo que carga los datos de categoria de producto
+      public void cargarFiltroCategoria() {
+          CategoriaDao cdao = new CategoriaDao();
+        try {
+            //realizando la consulta para realizar el listado de los datos
+            List<Categoria> lista = cdao.listarCategorias();
+            for (int i = 0; i < lista.size(); i++) {
+                comboFiltroCategoria.addItem(lista.get(i).getNombre());
+                // System.err.println(lista.get(i).getNombre());
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error " + e, null, JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
 
     public void limpiarTabla(JTable tabla) {
         try {
@@ -346,7 +379,6 @@ public class vtnProducto extends javax.swing.JInternalFrame {
         jLabel8.setText("Categoria:");
 
         comboCategoria.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        comboCategoria.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-----------------------", "Muebles clinicos", "Oficina", "Estanteria", "Sillas" }));
 
         GrupoEstadoProducto.add(RacPro);
         RacPro.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -362,7 +394,7 @@ public class vtnProducto extends javax.swing.JInternalFrame {
         comboUnidades.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         comboUnidades.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "------------------" }));
 
-        txtNomPro.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNomPro.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -617,9 +649,7 @@ public class vtnProducto extends javax.swing.JInternalFrame {
         jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         jLabel9.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        jLabel9.setText("Filtrar por categoria:");
-
-        comboFiltroCategoria.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Muebles clinicos", "Oficina", "Estanteria", "Sillas" }));
+        jLabel9.setText("Listar por categoria:");
 
         jButton1.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/buscar.png"))); // NOI18N
@@ -658,19 +688,19 @@ public class vtnProducto extends javax.swing.JInternalFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel9)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(comboFiltroCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(comboFiltroCategoria, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtCodigoProdFind, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -723,13 +753,13 @@ public class vtnProducto extends javax.swing.JInternalFrame {
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(269, 269, 269)
+                .addGap(174, 174, 174)
                 .addComponent(btnEdicion)
-                .addGap(66, 66, 66)
+                .addGap(59, 59, 59)
                 .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
+                .addGap(51, 51, 51)
                 .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(81, Short.MAX_VALUE))
+                .addContainerGap(168, Short.MAX_VALUE))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -818,14 +848,14 @@ public class vtnProducto extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(25, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 893, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(1, 1, 1))
         );
         layout.setVerticalGroup(
@@ -841,7 +871,8 @@ public class vtnProducto extends javax.swing.JInternalFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 449, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
 
         pack();

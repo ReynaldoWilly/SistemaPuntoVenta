@@ -8,7 +8,7 @@ package com.pos.tabla.render;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
-import javax.swing.JButton;
+//import javax.swing.JButton;
 import javax.swing.JTable;
 import sun.swing.table.DefaultTableCellHeaderRenderer;
 

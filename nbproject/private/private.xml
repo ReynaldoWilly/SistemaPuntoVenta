@@ -2,6 +2,18 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group/>
+        <group>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/dao/UnidadesMedidaDao.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/util/HibernateUtil.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/sistema/view/vtnProducto.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/hibernate.cfg.xml</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/dao/InformacionDao.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/tabla/render/RenderTabla.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/dao/CategoriaDao.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/sistema/view/vtnVentas.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/nbproject/build-impl.xml</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/dao/usuarioDao.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/SistemaPuntoVenta/src/com/pos/tabla/render/RenderEstiloUno.java</file>
+        </group>
     </open-files>
 </project-private>

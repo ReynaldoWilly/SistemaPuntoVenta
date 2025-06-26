@@ -8,7 +8,6 @@ package com.pos.dao;
 import com.pos.pojos.Informacion;
 import com.pos.util.Conexion;
 import com.pos.util.HibernateUtil;
-import com.sun.corba.se.spi.logging.CORBALogDomains;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;

@@ -4,10 +4,8 @@
  * and open the template in the editor.
  */
 package com.pos.util;
-
 import org.hibernate.cfg.AnnotationConfiguration;
 import org.hibernate.SessionFactory;
-
 /**
  * Hibernate Utility class with a convenient method to get Session Factory
  * object.

@@ -21,5 +21,6 @@
     <mapping resource="com/pos/mapeos/ComboProducto.hbm.xml"/>
     <mapping resource="com/pos/mapeos/DetalleCombo.hbm.xml"/>
     <mapping resource="com/pos/mapeos/Ventas.hbm.xml"/>
+    <mapping resource="com/pos/mapeos/Categoria.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

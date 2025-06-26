@@ -25,8 +25,6 @@ import com.pos.pojos.detalleVenta;
 import com.pos.tabla.render.HeaderCellRenderer;
 import com.pos.tabla.render.RenderTabla;
 import com.pos.util.Numero_a_Letra;
-import static com.sistema.view.vtnListaPrecios.tablaComboProducto;
-import com.sun.org.apache.xalan.internal.xsltc.compiler.util.Type;
 import java.awt.Color;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
@@ -2820,7 +2818,12 @@ public class vtnVentas extends javax.swing.JInternalFrame {
                     items.add(det);
                     sw = 1; //activando la variable para realizar el descuento del producto en inventario
 
-                } else {
+                } 
+                else 
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Ingreso para registrar venta de un combo..!!","test mensaje",JOptionPane.INFORMATION_MESSAGE);
+                    
                     det.setIdProducto(Integer.parseInt(String.valueOf(tablaVenta.getValueAt(i, 0))));//seteando el id del combo
                     det.setCodigo(cdao.buscarCodigo(Integer.parseInt(String.valueOf(tablaVenta.getValueAt(i, 0)))));//codigo del combo
                     det.setCantidad(Integer.parseInt(String.valueOf(tablaVenta.getValueAt(i, 3))));//seteando la cantidad de los combos

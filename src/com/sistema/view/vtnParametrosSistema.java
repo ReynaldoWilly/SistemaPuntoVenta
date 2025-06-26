@@ -6,9 +6,11 @@
 package com.sistema.view;
 
 import com.pos.core.Validaciones;
+import com.pos.dao.CategoriaDao;
 import com.pos.dao.InformacionDao;
 import com.pos.dao.UnidadesMedidaDao;
 import com.pos.dao.coloresDao;
+import com.pos.pojos.Categoria;
 import com.pos.pojos.Colores;
 import com.pos.pojos.Informacion;
 import com.pos.pojos.UnidadesMedida;
@@ -40,6 +42,8 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
      */
     public static String validaVentana;//variable que realiza la validacion de ventana abierta
     private Colores ObjColor;
+    private Categoria objCategoria;
+    
     //----------Objeto Informacion
     private Informacion objInfo;
 
@@ -57,6 +61,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
         setLocation(a / 2, b / 2);
         ObjColor = new Colores();
         listarColores();
+        listarCategorias();
 
         //validando los campos de texto de la pestaña de informacion
         //Validando los campos de ingreso de numero 
@@ -65,12 +70,10 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
         Validaciones.validaNumeros(txtFaxInformacion);
         Validaciones.validaNumeros(txtImpuestos);
         Validaciones.validaNumeros(txtDescuentos);
-        
 
         //recuperando los daros de la tabla informacion que ya debe ser llenada por defecto 
         //al momento de la instalacion del sistema
-        try 
-        {
+        try {
             List<Informacion> datosInfo = new InformacionDao().listarInformacion();
 
             for (int i = 0; i < datosInfo.size(); ++i) {
@@ -84,7 +87,6 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 txtWebInfo.setText(datosInfo.get(i).getWeb());
                 txtImpuestos.setText(datosInfo.get(i).getImpuestos());
                 txtDescuentos.setText(datosInfo.get(i).getDescuentos());
-                
 
                 //recuperando la imagen y convirtiendo en ImageIco
                 InputStream is = new ByteArrayInputStream(datosInfo.get(i).getLogo());
@@ -136,6 +138,25 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 fila[1] = lista.get(i).getNombre();
                 fila[2] = lista.get(i).getCodigo();
 
+                modelo.addRow(fila);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error " + e, null, JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    //Metodo que realiza el listado de las categorias en la tabla
+    public void listarCategorias() {
+        try {
+            DefaultTableModel modelo = (DefaultTableModel) this.tablaCategoria.getModel();//creando el modela ára llenar los datos al JTableje
+            limpiarTabla(tablaCategoria);
+            //realizando la consulta para realizar el listado de los datos
+            CategoriaDao catDao = new CategoriaDao();
+            List<Categoria> lista = catDao.listarCategorias();
+            Object[] fila = new Object[modelo.getColumnCount()];
+            for (int i = 0; i < lista.size(); i++) {
+                fila[0] = lista.get(i).getIdCategoria();
+                fila[1] = lista.get(i).getNombre();
                 modelo.addRow(fila);
             }
         } catch (Exception e) {
@@ -202,6 +223,13 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
         jLabel18 = new javax.swing.JLabel();
         txtAbreviacion = new javax.swing.JTextField();
         jPanel4 = new javax.swing.JPanel();
+        jPanel11 = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
+        txtNombreCategoria = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaCategoria = new javax.swing.JTable();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         btnSaveColor = new javax.swing.JButton();
@@ -403,7 +431,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 585, Short.MAX_VALUE))
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 671, Short.MAX_VALUE))
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addGap(36, 36, 36)
                         .addComponent(jLabel17)
@@ -454,16 +482,111 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
 
         jTabbedPane1.addTab("Unidades de medida", jPanel3);
 
+        jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CATEGORIA DE PRODUCTO", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 15))); // NOI18N
+
+        jLabel11.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        jLabel11.setText("Nombre categoria:");
+
+        txtNombreCategoria.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+
+        tablaCategoria.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "ID", "NOMBRE"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tablaCategoria);
+        if (tablaCategoria.getColumnModel().getColumnCount() > 0) {
+            tablaCategoria.getColumnModel().getColumn(0).setPreferredWidth(5);
+        }
+
+        jButton5.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/guardar.png"))); // NOI18N
+        jButton5.setText("Guardar");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
+        jButton6.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/delete.png"))); // NOI18N
+        jButton6.setText("Eliminar");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
+        jPanel11.setLayout(jPanel11Layout);
+        jPanel11Layout.setHorizontalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 572, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel11Layout.createSequentialGroup()
+                                .addComponent(jLabel11)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtNombreCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGap(152, 152, 152)
+                        .addComponent(jButton5)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(89, Short.MAX_VALUE))
+        );
+        jPanel11Layout.setVerticalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(txtNombreCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton5)
+                    .addComponent(jButton6))
+                .addContainerGap(28, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 650, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 454, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        jPanel11.getAccessibleContext().setAccessibleName("CATEGORIA DE PRODUCTOS");
+        jPanel11.getAccessibleContext().setAccessibleDescription("");
 
         jTabbedPane1.addTab("Categorias", jPanel4);
 
@@ -572,7 +695,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(43, Short.MAX_VALUE))
+                .addContainerGap(127, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -679,7 +802,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(113, Short.MAX_VALUE))
+                .addContainerGap(195, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -688,7 +811,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(151, Short.MAX_VALUE))
+                .addContainerGap(147, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("  Impuestos - Descuentos", jPanel6);
@@ -1063,7 +1186,6 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
                 info.setWeb(txtWebInfo.getText());
                 info.setImpuestos(txtImpuestos.getText());
                 info.setDescuentos(txtDescuentos.getText());
-                
 
                 if (txtImgInformacion.getText().length() > 0) {
                     //Tratando la imagen
@@ -1278,8 +1400,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
-        try 
-        {
+        try {
             Informacion info = this.getObjInfo();
             InformacionDao infoDao = new InformacionDao();
 
@@ -1302,6 +1423,56 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+        try {
+            List<String> validar = new ArrayList<>();
+            validar.add(txtNombreCategoria.getText());
+            if (Validaciones.validarCampos(validar)) {
+                Categoria cat = new Categoria(txtNombreCategoria.getText());
+                CategoriaDao catDao = new CategoriaDao();
+                if (catDao.registarCategoria(cat)) {
+                    JOptionPane.showMessageDialog(this, "Registro de Categoria  correcto.", "Mensaje", JOptionPane.INFORMATION_MESSAGE);
+                    txtNombreCategoria.setText("");
+
+                    listarCategorias();
+                }
+
+            } else {
+                JOptionPane.showMessageDialog(this, "Faltan campos por llenar..!!", "Mensaje", JOptionPane.WARNING_MESSAGE);
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al realizar el registro de categoria!" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        // TODO add your handling code here:
+
+        if (tablaCategoria.getSelectedRows().length != 0) {
+            int y = JOptionPane.showConfirmDialog(null, "Esta seguro de eliminar el registro?");
+            try {
+                if (y == JOptionPane.YES_OPTION) {
+                    CategoriaDao pgDao = new CategoriaDao();
+                    if (pgDao.eliminarCategoria(this.getObjCategoria())) {
+                        JOptionPane.showMessageDialog(this, "Eliminacion correcta", null, JOptionPane.INFORMATION_MESSAGE);
+                        txtNombreCategoria.setText("");
+                        ;
+
+                        listarColores();
+                    }
+                }
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Hay productos asociados a este color..\npor lo que no se puede eliminar..!!", null, JOptionPane.ERROR_MESSAGE);
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(this, "Seleccione una color \na eliminar..!!", "Mensaje", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButton6ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActU;
@@ -1314,8 +1485,11 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
@@ -1332,6 +1506,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
@@ -1344,11 +1519,13 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel labelUsuario;
     private javax.swing.JLabel lbmInformacion;
+    private javax.swing.JTable tablaCategoria;
     private javax.swing.JTable tablaUmedida;
     private javax.swing.JTable tablaUmedida1;
     private javax.swing.JTextField txtAbrColor;
@@ -1362,6 +1539,7 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
     private javax.swing.JTextField txtMailInfo;
     private javax.swing.JTextField txtNit;
     private javax.swing.JTextField txtNomColor;
+    private javax.swing.JTextField txtNombreCategoria;
     private javax.swing.JTextField txtRazonS;
     private javax.swing.JTextField txtUnidadM;
     private javax.swing.JTextField txtWebInfo;
@@ -1377,6 +1555,10 @@ public class vtnParametrosSistema extends javax.swing.JInternalFrame {
 
     public Colores getObjColor() {
         return ObjColor;
+    }
+
+    public Categoria getObjCategoria() {
+        return objCategoria;
     }
 
     public void setObjColor(Colores ObjColor) {
