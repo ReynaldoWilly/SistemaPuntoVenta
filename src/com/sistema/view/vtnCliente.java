@@ -25,14 +25,15 @@ public class vtnCliente extends javax.swing.JInternalFrame {
     public static String validaVentana;//variable que realiza la validacion de ventana abierta
     private Cliente ObjCliente;
 
-    public vtnCliente() {
+    public vtnCliente()
+    {
         initComponents();
         validaVentana = "x";//insertando un valor a la variable que valida a la ventana
      /*Poniendo el JinternalFrame al centro de la ventana*/
         int a = vtnPrincipal.panelMDI.getWidth() - this.getWidth();
         int b = vtnPrincipal.panelMDI.getHeight() - this.getHeight();
         setLocation(a / 2, b / 2);
-
+        bloquearCamposFormulario();
         //validacion de campos
         Validaciones.validaNumeros(txtFono);
         Validaciones.validaNumeros(txtNit);
@@ -126,6 +127,7 @@ public class vtnCliente extends javax.swing.JInternalFrame {
         btnActU = new javax.swing.JButton();
         btnEliminarU = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane3 = new javax.swing.JScrollPane();
         tablaClientes = new javax.swing.JTable();
         jLabel23 = new javax.swing.JLabel();
@@ -283,6 +285,7 @@ public class vtnCliente extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
+        tablaClientes.getTableHeader().setReorderingAllowed(false);
         tablaClientes.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 tablaClientesMousePressed(evt);
@@ -290,10 +293,8 @@ public class vtnCliente extends javax.swing.JInternalFrame {
         });
         jScrollPane3.setViewportView(tablaClientes);
         if (tablaClientes.getColumnModel().getColumnCount() > 0) {
-            tablaClientes.getColumnModel().getColumn(0).setMinWidth(20);
+            tablaClientes.getColumnModel().getColumn(0).setResizable(false);
             tablaClientes.getColumnModel().getColumn(0).setPreferredWidth(20);
-            tablaClientes.getColumnModel().getColumn(0).setMaxWidth(25);
-            tablaClientes.getColumnModel().getColumn(1).setResizable(false);
             tablaClientes.getColumnModel().getColumn(2).setResizable(false);
             tablaClientes.getColumnModel().getColumn(3).setResizable(false);
             tablaClientes.getColumnModel().getColumn(4).setResizable(false);
@@ -304,21 +305,23 @@ public class vtnCliente extends javax.swing.JInternalFrame {
             tablaClientes.getColumnModel().getColumn(9).setResizable(false);
         }
 
+        jScrollPane1.setViewportView(jScrollPane3);
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane3)
+                .addComponent(jScrollPane1)
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
-                .addGap(5, 5, 5))
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 203, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         jLabel23.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
@@ -388,7 +391,7 @@ public class vtnCliente extends javax.swing.JInternalFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel13Layout.createSequentialGroup()
-                                .addGap(0, 26, Short.MAX_VALUE)
+                                .addGap(0, 42, Short.MAX_VALUE)
                                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel13Layout.createSequentialGroup()
                                 .addComponent(jLabel6)
@@ -437,15 +440,15 @@ public class vtnCliente extends javax.swing.JInternalFrame {
                         .addComponent(comboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel2.setBackground(new java.awt.Color(11, 58, 126));
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        labelUsuario1.setFont(new java.awt.Font("Verdana", 1, 14)); // NOI18N
+        labelUsuario1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         labelUsuario1.setForeground(new java.awt.Color(255, 255, 255));
-        labelUsuario1.setText("CLIENTES");
+        labelUsuario1.setText("GESTION DE CLIENTES ");
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/client.png"))); // NOI18N
 
@@ -589,8 +592,9 @@ public class vtnCliente extends javax.swing.JInternalFrame {
                                 btnActU.setEnabled(true);
                                 btnEliminarU.setEnabled(true);
                                 btnNuevoU.setText("Nuevo");
-
+                                bloquearCamposFormulario();
                                 listarClientes();
+
                             }
 
                         } else {
@@ -633,6 +637,7 @@ public class vtnCliente extends javax.swing.JInternalFrame {
                         btnNuevoU.setText("Nuevo");
 
                         listarClientes();
+                        bloquearCamposFormulario();
                     }
                 }
 
@@ -856,6 +861,7 @@ public class vtnCliente extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel labelUsuario1;
     private javax.swing.JTable tablaClientes;

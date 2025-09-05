@@ -291,7 +291,7 @@ public class vtnProducto extends javax.swing.JInternalFrame {
 
         jPanel4.setBackground(new java.awt.Color(11, 58, 126));
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("GESTIÓN DE PRODUCTOS");
 
@@ -651,6 +651,8 @@ public class vtnProducto extends javax.swing.JInternalFrame {
         jLabel9.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         jLabel9.setText("Listar por categoria:");
 
+        comboFiltroCategoria.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+
         jButton1.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/buscar.png"))); // NOI18N
         jButton1.setText("Buscar");
@@ -848,7 +850,7 @@ public class vtnProducto extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(24, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))

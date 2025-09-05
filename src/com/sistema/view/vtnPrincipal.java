@@ -88,6 +88,8 @@ public class vtnPrincipal extends javax.swing.JFrame {
         jMenuItem6 = new javax.swing.JMenuItem();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenu8 = new javax.swing.JMenu();
+        jMenu7 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
         jMenu6 = new javax.swing.JMenu();
         menuConfiguraciones = new javax.swing.JMenuItem();
 
@@ -187,7 +189,7 @@ public class vtnPrincipal extends javax.swing.JFrame {
             .addGroup(panelMDILayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(268, Short.MAX_VALUE))
+                .addContainerGap(276, Short.MAX_VALUE))
         );
         panelMDI.setLayer(jPanel1, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
@@ -317,6 +319,19 @@ public class vtnPrincipal extends javax.swing.JFrame {
         jMenu8.setText("Cotizaciones");
         jMenuBar1.add(jMenu8);
 
+        jMenu7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/reportes.png"))); // NOI18N
+        jMenu7.setText("Reportes");
+
+        jMenuItem3.setText("Reporte de ventas");
+        jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem3ActionPerformed(evt);
+            }
+        });
+        jMenu7.add(jMenuItem3);
+
+        jMenuBar1.add(jMenu7);
+
         jMenu6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/pos/iconos/ajustes.png"))); // NOI18N
         jMenu6.setText("Configuración");
 
@@ -347,9 +362,9 @@ public class vtnPrincipal extends javax.swing.JFrame {
             alm.setClosable(true);//si se puede cerra la ventana
             alm.setIconifiable(true);
             //--------
-            int ancho= (int)alm.getWidth()/2;
-            int alto= (int)alm.getHeight()/2;
-             //alm.setSize(ancho,alto);
+            int ancho = (int) alm.getWidth() / 2;
+            int alto = (int) alm.getHeight() / 2;
+            //alm.setSize(ancho,alto);
             //-------------
             panelMDI.add(alm);
             alm.setVisible(true);
@@ -370,9 +385,7 @@ public class vtnPrincipal extends javax.swing.JFrame {
             alm.setIconifiable(true);
             panelMDI.add(alm);
             alm.setVisible(true);
-        } 
-        else 
-        {
+        } else {
             JOptionPane.showMessageDialog(this, "La ventana gestión de usuarios ya esta activa..!!", "Mensaje..", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_menuGestionUsuariosActionPerformed
@@ -546,6 +559,23 @@ public class vtnPrincipal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+        String varValidacion = vtnReporteVentas.validaVentana;
+        if (varValidacion == null) {
+            vtnReporteVentas Rventas = new vtnReporteVentas();
+            Rventas.setTitle("Reporte ventas..::..::..");
+            Rventas.setResizable(false);//no es redimencionable
+            Rventas.setMaximizable(false);//no se puede maximizar
+            Rventas.setClosable(true);//si se puede cerra la ventana
+            Rventas.setIconifiable(true);
+            panelMDI.add(Rventas);
+            Rventas.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "La ventana reporte de ventas ya se encuentra activa..!!", "Mensaje..", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -591,10 +621,12 @@ public class vtnPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenu jMenu5;
     private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenu jMenu7;
     private javax.swing.JMenu jMenu8;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem7;
